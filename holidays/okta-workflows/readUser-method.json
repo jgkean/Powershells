@@ -1,0 +1,245 @@
+{
+  "joins": {},
+  "address": "root:channels:http:okta:1.0.729:readUser",
+  "parents": {
+    "version": {
+      "address": "root:channels:http:okta:1.0.729",
+      "key": "1.0.729",
+      "data": { "name": "1.0.729", "id": 105026 }
+    },
+    "channel": {
+      "address": "root:channels:http:okta",
+      "key": "okta",
+      "data": { "name": "okta", "id": 7 }
+    }
+  },
+  "uuid": "u-aAB0kFl",
+  "branches": {},
+  "node": {
+    "key": "readUser",
+    "data": { "name": "Read User" },
+    "model": {
+      "type": "method",
+      "_v": 2,
+      "key": "readUser",
+      "executable": true,
+      "displayed": true,
+      "async": true,
+      "cooperative": false,
+      "mirrored": false,
+      "compat": false,
+      "inlined": false,
+      "dependencies": [],
+      "timeout": 30000,
+      "idempotent": false,
+      "monitor": false,
+      "webhook": false,
+      "webhookList": false,
+      "webhookConditions": false,
+      "mobile": false,
+      "hooks": {},
+      "policy": { "error": { "type": "finish" } },
+      "metadata": { "id": 156018, "name": "Read User", "description": null },
+      "meta": {
+        "080f5022-f060-4eb8-9e65-41f518419df1": {
+          "id": "o0xMdQYlYiKs",
+          "address": {
+            "key": null,
+            "group": "Profile Properties",
+            "defaultValue": { "path": [], "method": "getUserProfileFields" },
+            "namespace": "output"
+          }
+        }
+      },
+      "config": "1fdf9339-9cd1-4339-92ba-f88878a523a5",
+      "partnerChannelKeys": 50197,
+      "inputs": {
+        "extensible": false,
+        "rules": {},
+        "groupRules": {
+          "User": { "extensible": false, "reserved": {}, "index": 0, "type": "object" }
+        },
+        "data": {
+          "6bfO0ptQqU": {
+            "id": "6bfO0ptQqU",
+            "group": "User",
+            "key": "ID or Login",
+            "value": {
+              "error": false,
+              "proxy": false,
+              "check": false,
+              "type": "string",
+              "collection": false,
+              "data": "",
+              "available": ["string"]
+            },
+            "required": true,
+            "ref": false,
+            "metadata": { "index": 0, "optional": false },
+            "flags": "d"
+          }
+        }
+      },
+      "outputs": {
+        "extensible": false,
+        "rules": {},
+        "groupRules": {
+          "System Properties": { "extensible": false, "reserved": {}, "index": 0, "type": "object" },
+          "Profile Properties": { "extensible": false, "reserved": {}, "index": 1, "type": "object" }
+        },
+        "data": {
+          "3GVqcbtn7r": {
+            "id": "3GVqcbtn7r",
+            "group": "System Properties",
+            "key": "ID",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 0 }
+          },
+          "C_cV45_SDS": {
+            "id": "C_cV45_SDS",
+            "group": "System Properties",
+            "key": "Status",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 2 }
+          },
+          "hvbY-O6xaP": {
+            "id": "hvbY-O6xaP",
+            "group": "System Properties",
+            "key": "Created",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 3 }
+          },
+          "s-8v8YE96O": {
+            "id": "s-8v8YE96O",
+            "group": "System Properties",
+            "key": "Activated",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 4 }
+          },
+          "FfnDytJEmz": {
+            "id": "FfnDytJEmz",
+            "group": "System Properties",
+            "key": "Status Changed",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 5 }
+          },
+          "yRmsuvbzND": {
+            "id": "yRmsuvbzND",
+            "group": "System Properties",
+            "key": "Last Login",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 6 }
+          },
+          "rp2aAvLUMT": {
+            "id": "rp2aAvLUMT",
+            "group": "System Properties",
+            "key": "Last Updated",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 7 }
+          },
+          "60bhIARZ0o": {
+            "id": "60bhIARZ0o",
+            "group": "System Properties",
+            "key": "Password Changed",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 8 }
+          },
+          "Z_9j22l8OX": {
+            "id": "Z_9j22l8OX",
+            "group": "System Properties",
+            "key": "Credentials",
+            "value": {
+              "error": false,
+              "type": {
+                "Emails": { "type": "object", "collection": true },
+                "Password": { "type": "boolean", "collection": false },
+                "Recovery Question": { "type": "string", "collection": false },
+                "Provider": {
+                  "type": {
+                    "Name": { "type": "string", "collection": false },
+                    "Type": { "type": "string", "collection": false }
+                  },
+                  "collection": false
+                }
+              },
+              "collection": false,
+              "data": {},
+              "available": [
+                {
+                  "Emails": { "type": "object", "collection": true },
+                  "Password": { "type": "boolean", "collection": false },
+                  "Recovery Question": { "type": "string", "collection": false },
+                  "Provider": {
+                    "type": {
+                      "Name": { "type": "string", "collection": false },
+                      "Type": { "type": "string", "collection": false }
+                    },
+                    "collection": false
+                  }
+                }
+              ]
+            },
+            "ref": false,
+            "metadata": { "index": 9 }
+          },
+          "uHSvpaTUYm": {
+            "id": "uHSvpaTUYm",
+            "group": "System Properties",
+            "key": "Realm ID",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 10 }
+          },
+          "aWLVbp2GS": {
+            "id": "aWLVbp2GS",
+            "group": "Profile Properties",
+            "key": "login",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 1, "displayname": "Username" }
+          },
+          "L2Wy3xK-TM": {
+            "id": "L2Wy3xK-TM",
+            "group": "Profile Properties",
+            "key": "city",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 11, "displayname": "City" }
+          },
+          "7_PFQ8uPWq": {
+            "id": "7_PFQ8uPWq",
+            "group": "Profile Properties",
+            "key": "userType",
+            "value": { "error": false, "type": "string", "collection": false, "data": "", "available": ["string"] },
+            "ref": false,
+            "metadata": { "index": 12, "displayname": "User type" }
+          }
+        }
+      },
+      "runtime": {},
+      "display": {},
+      "comments": "Retrieve Okta user information using a User ID or User Login.",
+      "enableNewMetadata": true
+    }
+  },
+  "pins": {
+    "L2Wy3xK-TM": {
+      "-HKAzgkruZ": [{ "input": "DscEvDvMfM", "transform": null }],
+      "feStampB2a1": [{ "input": "RkJbokAPCC", "transform": null }]
+    },
+    "7_PFQ8uPWq": {
+      "M5iW1T_5aM": [{ "input": "pQ_RsvdnL6", "transform": null }]
+    },
+    "aWLVbp2GS": {
+      "feStampB2a1": [{ "input": "z2cKudENl", "transform": null }]
+    }
+  }
+}
