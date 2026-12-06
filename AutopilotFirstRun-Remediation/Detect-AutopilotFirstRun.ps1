@@ -1,5 +1,32 @@
 #Requires -Version 5.1
+<#
+.SYNOPSIS
+    Intune detection script for Autopilot first-run software readiness.
+
+.DESCRIPTION
+    Evaluates whether required desktop software is present on a Windows device during
+    Autopilot first run. Checks for .NET Windows Desktop Runtime 8.x (>= 8.0.19),
+    .NET Windows Desktop Runtime 6.x (>= 6.0.32), Twingate, and Egnyte Desktop App
+    (>= 4.6.0.203). If an installer process is already running, or the remediation
+    attempt counter has reached six, detection reports compliant so Intune does not
+    run remediation again.
+
+.NOTES
+    Deploy with Remediate-AutopilotFirstRun.ps1 as an Intune Proactive Remediation
+    (Settings > Endpoint security > Remediations). Run in 64-bit PowerShell as SYSTEM.
+
+    Set $OrgName at the top of this script and in the remediation script to the same
+    value so the attempt counter registry path matches.
+
+    Exit codes and pipeline output (Intune treats exit 0 as "no remediation needed"):
+      Exit 0, output BUSY           - msiexec, AgentExecutor, or TwingateWindowsInstaller is running.
+      Exit 0, output ATTEMPT_LIMIT  - RemediationAttempts under the org registry key is >= 6.
+      Exit 0, output COMPLIANT      - All required components are installed.
+      Exit 1, no output             - Device is not ready; Intune should run the remediation script.
+#>
 $ErrorActionPreference = 'SilentlyContinue'
+
+$OrgName = 'YourOrg'
 
 function Test-InstallerBusy {
     $names = @('msiexec', 'AgentExecutor', 'TwingateWindowsInstaller')
@@ -52,7 +79,7 @@ if (Test-InstallerBusy) {
     Write-Output 'BUSY'
     exit 0
 }
-$stamp = 'HKLM:\SOFTWARE\MonteRosa\AutopilotBootstrap'
+$stamp = "HKLM:\SOFTWARE\$OrgName\AutopilotBootstrap"
 $attempts = 0
 if (Test-Path -LiteralPath $stamp) {
     $attempts = [int](Get-ItemProperty -LiteralPath $stamp -Name RemediationAttempts -ErrorAction SilentlyContinue).RemediationAttempts
