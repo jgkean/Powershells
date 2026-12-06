@@ -1,5 +1,27 @@
-# Logs
+# Logs and local run output
 *.log
+*.etl
+*.txt.log
+
+# Exports and dumps (often contain tenant or user data)
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xml.export
+exports/
+output/
+
+# Secrets and certificates
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+*credentials*
+*secrets*
 
 # Editor
 .vscode/

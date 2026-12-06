@@ -56,6 +56,14 @@ Detection outputs:
 
 Remediation writes a timestamped log under `C:\ProgramData\<YourOrg>\AutopilotBootstrap\Remediation.log` and writes `RETRY_REQUESTED attempt=<n>` to the pipeline.
 
+## Publishing hygiene
+
+This repository is **public**. Before uploading scripts or data:
+
+- Scrub organization names, tenant-specific hostnames, and internal paths (use a top-of-script variable such as `$OrgName`, defaulting to `YourOrg`).
+- Do not commit API keys, passwords, certificates, or Graph/Intune export files (`.csv`, `.xml`, logs with user or device identifiers).
+- Remember that **git history stays public** unless rewritten. Older commits may still contain identifiers removed from the latest files (for example a former organization name in early script versions).
+
 ## Safety
 
 The remediation script is intentionally aggressive. It stops the Intune Management Extension service, force-stops `AgentExecutor`, deletes Intune Win32 app GRS registry keys, and starts `deviceenroller.exe` for Microsoft MDM enrollments. Run it only as an Intune Remediation (or as SYSTEM/Administrator in a test lab), and pilot it on a small device group before any broad assignment. Do not run it casually on a production machine.
