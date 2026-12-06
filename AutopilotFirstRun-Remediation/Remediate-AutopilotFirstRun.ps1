@@ -1,7 +1,32 @@
 #Requires -Version 5.1
+<#
+.SYNOPSIS
+    Intune remediation script paired with Detect-AutopilotFirstRun.ps1.
+
+.DESCRIPTION
+    Increments a local remediation attempt counter, logs actions, restarts the Intune
+    Management Extension after clearing Win32 app GRS retry-block registry keys, and
+    re-triggers Microsoft MDM enrollment via deviceenroller.exe so Win32 app installs
+    can retry during Autopilot first run.
+
+.NOTES
+    Deploy with Detect-AutopilotFirstRun.ps1 as an Intune Proactive Remediation
+    (Settings > Endpoint security > Remediations). Run in 64-bit PowerShell as SYSTEM.
+
+    Set $OrgName at the top of this script and in the detection script to the same
+    value. The attempt counter is stored at
+    HKLM:\SOFTWARE\<OrgName>\AutopilotBootstrap (RemediationAttempts, DWORD).
+    Logs append to C:\ProgramData\<OrgName>\AutopilotBootstrap\Remediation.log.
+
+    Exit code and pipeline output:
+      Exit 0, output RETRY_REQUESTED attempt=<n> - Remediation ran; n is the new attempt count.
+#>
 $ErrorActionPreference = 'Continue'
-$stamp = 'HKLM:\SOFTWARE\MonteRosa\AutopilotBootstrap'
-$log = 'C:\ProgramData\MonteRosa\AutopilotBootstrap\Remediation.log'
+
+$OrgName = 'YourOrg'
+
+$stamp = "HKLM:\SOFTWARE\$OrgName\AutopilotBootstrap"
+$log = Join-Path $env:ProgramData "$OrgName\AutopilotBootstrap\Remediation.log"
 New-Item -ItemType Directory -Path (Split-Path $log) -Force | Out-Null
 New-Item -Path $stamp -Force | Out-Null
 $attempts = [int](Get-ItemProperty -LiteralPath $stamp -Name RemediationAttempts -ErrorAction SilentlyContinue).RemediationAttempts
