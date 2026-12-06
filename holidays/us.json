@@ -1,0 +1,69 @@
+{
+  "site": "Boston",
+  "cityMatch": [ "Boston" ],
+  "source": "YourOrg 2026 Holiday Schedule - BOSTON",
+  "holidays": [
+    {
+      "name": "2025 Company Year-End Closure",
+      "start": "2025-12-24",
+      "end": "2026-01-04"
+    },
+    {
+      "name": "New Year's Day",
+      "date": "2026-01-01"
+    },
+    {
+      "name": "Martin Luther King Jr. Day",
+      "date": "2026-01-19"
+    },
+    {
+      "name": "Presidents' Day",
+      "date": "2026-02-16"
+    },
+    {
+      "name": "Patriot's Day",
+      "date": "2026-04-20"
+    },
+    {
+      "name": "Memorial Day",
+      "date": "2026-05-25"
+    },
+    {
+      "name": "Juneteenth",
+      "date": "2026-06-19"
+    },
+    {
+      "name": "Independence Day (observed)",
+      "date": "2026-07-03"
+    },
+    {
+      "name": "Labor Day",
+      "date": "2026-09-07"
+    },
+    {
+      "name": "Indigenous People's Day",
+      "date": "2026-10-12"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "date": "2026-11-26"
+    },
+    {
+      "name": "Day After Thanksgiving (Bridge Day)",
+      "date": "2026-11-27"
+    },
+    {
+      "name": "Christmas Eve",
+      "date": "2026-12-24"
+    },
+    {
+      "name": "Christmas Day",
+      "date": "2026-12-25"
+    },
+    {
+      "name": "2026 Company Year-End Closure",
+      "start": "2026-12-24",
+      "end": "2027-01-03"
+    }
+  ]
+}

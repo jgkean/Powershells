@@ -1,0 +1,43 @@
+# Logs and local run output
+*.log
+*.etl
+*.txt.log
+
+# Exports and dumps (often contain tenant or user data)
+*.tsv
+*.xlsx
+*.xls
+*.xml.export
+exports/
+output/
+**/Output/
+*.intunewin
+__pycache__/
+*.pyc
+_b64_chunks/
+_v2_b64_chunks/
+# Keep sample holiday tables under holidays/
+!holidays/
+!holidays/**
+
+# Secrets and certificates
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+*credentials*
+*secrets*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
