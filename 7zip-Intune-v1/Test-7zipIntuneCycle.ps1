@@ -2,7 +2,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    ITDESK-PC test helper for 7-Zip Intune deploy (fresh install + upgrade).
+    TESTDESK-PC test helper for 7-Zip Intune deploy (fresh install + upgrade).
 
 .PARAMETER Phase
     PrepFresh   - Remove 7-Zip completely; verify Intune should install.
@@ -13,7 +13,7 @@
 
 .EXAMPLE
     .\Test-7zipIntuneCycle.ps1 -Phase PrepFresh
-    cd C:\Users\Admin-JonKean\Desktop\IntuneDeploy
+    cd C:\Scripts\IntuneDeploy
     .\Force-IntuneAppRefresh.ps1 -OmadmOnly -AppNameFilter '7-Zip' -WatchMinutes 15
     .\Test-7zipIntuneCycle.ps1 -Phase VerifyFresh
 #>
@@ -120,7 +120,7 @@ switch ($Phase) {
         Write-Host "`nNext (elevated):" -ForegroundColor Green
         Write-Host @"
 
-cd C:\Users\Admin-JonKean\Desktop\IntuneDeploy
+cd C:\Scripts\IntuneDeploy
 .\Force-IntuneAppRefresh.ps1 -OmadmOnly -AppNameFilter '7-Zip' -WatchMinutes 15
 .\7zip-Intune-v1\Test-7zipIntuneCycle.ps1 -Phase VerifyFresh
 
@@ -143,7 +143,7 @@ cd C:\Users\Admin-JonKean\Desktop\IntuneDeploy
         Write-Host "`nNext (elevated):" -ForegroundColor Green
         Write-Host @"
 
-cd C:\Users\Admin-JonKean\Desktop\IntuneDeploy
+cd C:\Scripts\IntuneDeploy
 .\Force-IntuneAppRefresh.ps1 -OmadmOnly -AppNameFilter '7-Zip' -WatchMinutes 15
 .\7zip-Intune-v1\Test-7zipIntuneCycle.ps1 -Phase VerifyUpgrade
 

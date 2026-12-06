@@ -1,4 +1,4 @@
-"""Build an importable Okta Workflows 1.6.0 folder for MRT holiday calendar stamping.
+"""Build an importable Okta Workflows 1.6.0 folder for Org holiday calendar stamping.
 
 Cards are cloned from real exports (local Identify Inactive 1.6.0 + official
 Okta templates). Connections and table rows are omitted on purpose: Workflows
@@ -15,8 +15,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ALPHABET = string.ascii_letters + string.digits + "-_"
-TEMP = Path(r"C:\Users\Admin-JonKean\AppData\Local\Temp")
-OUT_DIR = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows")
+TEMP = Path(r"C:\Users\Admin-Example\AppData\Local\Temp")
+OUT_DIR = Path(r"C:\Scripts\Powershells\holidays\okta-workflows")
 
 
 def nid(n: int = 10) -> str:
@@ -225,17 +225,17 @@ def wrap_flo(
     }
 
 
-OVERVIEW = """MRT holiday stamp (helper).
+OVERVIEW = """Org holiday stamp (helper).
 
 Test first: run this flow with
-  upn = marco.polo@monterosatx.com
+  upn = user.test@example.com
   allow_temp = true
-Do not turn on the Office 365 event flow until Marco Polo looks correct.
+Do not turn on the Office 365 event flow until Test User looks correct.
 
 Eligibility (from Graph user):
   onPremisesExtensionAttributes.extensionAttribute3 in
     Full Time | Intern | ONSITE Contractor
-  TEMP only when allow_temp is true (Marco Polo test only)
+  TEMP only when allow_temp is true (Test User test only)
   city is Boston or Basel (case-insensitive)
 
 Busy / Free:
@@ -243,36 +243,36 @@ Busy / Free:
   other site holiday -> showAs free, subject = other site name
   2026-05-25: Boston=Memorial Day, Basel=Whit Monday
 
-Skip date < today. Use client_id as Graph transactionId (MRT-Holiday-yyyy-MM-dd).
+Skip date < today. Use client_id as Graph transactionId (Org-Holiday-yyyy-MM-dd).
 If mailboxSettings is 404, wait ~2 min and retry (up to ~2 hours).
 """
 
 USER_URL = (
     "https://graph.microsoft.com/v1.0/users/"
-    "marco.polo@monterosatx.com"
+    "user.test@example.com"
     "?$select=id,userPrincipalName,city,onPremisesExtensionAttributes"
 )
 
 MAILBOX_URL = (
     "https://graph.microsoft.com/v1.0/users/"
-    "marco.polo@monterosatx.com/mailboxSettings"
+    "user.test@example.com/mailboxSettings"
 )
 
 EVENT_URL = (
     "https://graph.microsoft.com/v1.0/users/"
-    "marco.polo@monterosatx.com/events"
+    "user.test@example.com/events"
 )
 
 EVENT_JSON = """{
   "subject": "Holiday - New Year's Day",
   "isAllDay": true,
   "showAs": "busy",
-  "transactionId": "MRT-Holiday-2026-01-01",
+  "transactionId": "Org-Holiday-2026-01-01",
   "start": { "dateTime": "2026-01-01T00:00:00.0000000", "timeZone": "UTC" },
   "end": { "dateTime": "2026-01-02T00:00:00.0000000", "timeZone": "UTC" }
 }"""
 
-GET_USER_MD = """GET user from Graph (application auth as MRT Holiday Calendar).
+GET_USER_MD = """GET user from Graph (application auth as Org Holiday Calendar).
 
 URL (replace UPN with Helper Flow upn):
 https://graph.microsoft.com/v1.0/users/{upn}?$select=id,userPrincipalName,city,onPremisesExtensionAttributes
@@ -301,7 +301,7 @@ AND city is Boston or Basel.
 Home site = that city. Home holidays Busy; other-site holidays Free.
 """
 
-TABLE_MD = """Tables: Search Rows on MRT Holidays 2026.
+TABLE_MD = """Tables: Search Rows on Org Holidays 2026.
 
 Keep rows where date >= today (Now card ISO date, first 10 chars).
 For each remaining row:
@@ -321,16 +321,16 @@ Method: POST
 Headers: Content-Type=application/json
 Body: use the Compose Event JSON card. Replace subject, showAs, dates, transactionId per row.
 
-Leave this POST card disconnected until Marco Polo dry-run is approved.
+Leave this POST card disconnected until Test User dry-run is approved.
 """
 
 TRIGGER_MD = """After import, on this card:
 1. Assign your existing Okta connection.
 2. Application = Office 365 (Microsoft Office 365).
-3. Application Instance = the Monte Rosa Office 365 app (not okta_flow_sso).
+3. Application Instance = the Your Org Office 365 app (not okta_flow_sso).
 4. Add a Call Flow card pointing at Stamp holidays for one user.
    Map Okta User Alternate ID -> upn. allow_temp = false.
-5. Keep this flow OFF until the helper works on marco.polo@monterosatx.com.
+5. Keep this flow OFF until the helper works on user.test@example.com.
 """
 
 
@@ -346,7 +346,7 @@ def main() -> None:
 
     local = json.loads(
         Path(
-            r"C:\Users\Admin-JonKean\Downloads\identifyInactiveOktaUsersV1 (1).folder"
+            r"C:\Users\Admin-Example\Downloads\identifyInactiveOktaUsersV1 (1).folder"
         ).read_text(encoding="utf-8")
     )
     now_src = next(
@@ -453,7 +453,7 @@ def main() -> None:
     helper = wrap_flo(
         helper_id,
         "Stamp holidays for one user",
-        "Callable helper. Graph-stamps remaining Boston/Basel holidays on one mailbox. Test with marco.polo@monterosatx.com and allow_temp=true.",
+        "Callable helper. Graph-stamps remaining Boston/Basel holidays on one mailbox. Test with user.test@example.com and allow_temp=true.",
         group_id,
         helper_methods,
         is_callable=True,
@@ -495,7 +495,7 @@ def main() -> None:
         set_comment(
             set_uuid(comment_src, t_c1),
             "Keep OFF until helper dry-run is good",
-            "Production must not depend on Cursor or a laptop. This event flow is the trigger. The helper does the work as the Entra app MRT Holiday Calendar.",
+            "Production must not depend on Cursor or a laptop. This event flow is the trigger. The helper does the work as the Entra app Org Holiday Calendar.",
         ),
     ]
 
@@ -538,8 +538,8 @@ def main() -> None:
             "tables": {
                 table_id: {
                     "id": table_id,
-                    "name": "MRT Holidays 2026",
-                    "description": "Official 2026 Boston/Basel remaining-date list. Import rows from mrt-holidays-2026.csv after folder import.",
+                    "name": "Org Holidays 2026",
+                    "description": "Official 2026 Boston/Basel remaining-date list. Import rows from org-holidays-sample-2026.csv after folder import.",
                     "data": {
                         "class": "simple",
                         "group_id": group_id,
@@ -558,7 +558,7 @@ def main() -> None:
                 group_id: {
                     "id": group_id,
                     "data": {
-                        "name": "MRT Holiday Calendar",
+                        "name": "Org Holiday Calendar",
                         "description": "Stamp remaining Boston/Basel holidays onto a new hire calendar when Office 365 is assigned.",
                         "media_uri": "",
                         "path": "",
@@ -571,12 +571,12 @@ def main() -> None:
     }
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    folder_path = OUT_DIR / "MRT-Holiday-Calendar.folder"
-    flopack_path = OUT_DIR / "MRT-Holiday-Calendar.flopack"
+    folder_path = OUT_DIR / "Org-Holiday-Calendar.folder"
+    flopack_path = OUT_DIR / "Org-Holiday-Calendar.flopack"
     text = json.dumps(pack, separators=(",", ":"))
     folder_path.write_text(text, encoding="utf-8")
     flopack_path.write_text(text, encoding="utf-8")
-    pretty = OUT_DIR / "MRT-Holiday-Calendar.pretty.json"
+    pretty = OUT_DIR / "Org-Holiday-Calendar.pretty.json"
     pretty.write_text(json.dumps(pack, indent=2), encoding="utf-8")
     print(folder_path)
     print("bytes", folder_path.stat().st_size)

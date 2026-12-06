@@ -12,11 +12,11 @@ names against the device's **current Intune primary user** on demand.
 
 - No primary user assigned -> device is skipped entirely (treated as an intentionally shared device,
   never renamed based on absence of a primary user).
-- Device is a member of `MRTx_LabLoanerMachines` or `MRTx_EnterpriseLoanerMachines` -> always skipped,
+- Device is a member of `YourOrg_LabLoanerMachines` or `YourOrg_EnterpriseLoanerMachines` -> always skipped,
   same exclusion scope as the local platform script's Intune assignment.
-- ACF computers are always skipped: a device name with an `ACF` token (`MRTX-BOS-ACF-01`,
-  `MRTX-ACF-LAP-02`) or a primary user of `acf@`.
-- These device names are always skipped: `Odyssey_LabPC`, `MRTX-ITDESK-PC`, `MRTX-BSL-SPARE1`,
+- ACF computers are always skipped: a device name with an `ACF` token (`ORGX-BOS-ACF-01`,
+  `ORGX-ACF-LAP-02`) or a primary user of `contractor@`.
+- These device names are always skipped: `Example-LabPC`, `ORGX-TESTDESK-PC`, `ORGX-BSL-SPARE1`,
   `LAPTOP-SC6HAJHB`, `LAPTOP-RCM5IDE0`, `LAPTOP-5NCR4B5L`.
 - Primary users `lab@`, `lab2@`, `lab3@`, `lab4@`, and the same pattern are always skipped.
 - Primary user is read from the assigned-user relationship (`/managedDevices/{id}/users`).
@@ -24,13 +24,13 @@ names against the device's **current Intune primary user** on demand.
 - Device's Entra `trustType` isn't `AzureAd` (e.g. hybrid-joined, or Workplace/BYOD-registered) ->
   skipped and logged. Microsoft Graph's `setDeviceName` action only supports corporate-owned,
   cloud-native (Azure AD joined) Windows devices.
-- Device already named `MRTX-<user>-<model...>` -> the model segment is preserved exactly as-is
+- Device already named `ORGX-<user>-<model...>` -> the model segment is preserved exactly as-is
   (everything after the first hyphen group), only the `<user>` segment is recomputed from the
   current primary user. This avoids needing a "friendly model name" from Graph - Graph only exposes
   the raw hardware model/MTM code (e.g. `20U90030US`), not the nice abbreviation
   (`X1`/`P14S`/`E14`) that the local script derives from `Win32_ComputerSystemProduct.Version`.
 - Device name doesn't fit that pattern at all (legacy name, `DESKTOP-xxxx`, no prefix) -> with
-  `-IncludeLegacyNames`, falls back to `MRTX-<user>-PC`. Without that switch, these are skipped.
+  `-IncludeLegacyNames`, falls back to `ORGX-<user>-PC`. Without that switch, these are skipped.
 - Already matches the computed target -> no-op.
 
 Rename is issued via the Graph beta action

@@ -8,11 +8,11 @@ from datetime import date, timedelta
 from pathlib import Path
 
 SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
 )
-CSV_PATH = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\mrt-holidays-2026.csv")
+CSV_PATH = Path(r"C:\Scripts\Powershells\holidays\org-holidays-sample-2026.csv")
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-basel.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-basel.flow"
 )
 TODAY = date(2026, 9, 15)
 BOSTON_IF = "w-iDb90yJi"

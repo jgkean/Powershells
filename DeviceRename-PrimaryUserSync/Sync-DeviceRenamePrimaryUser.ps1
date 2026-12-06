@@ -14,12 +14,11 @@
     Rules:
       - Devices with NO primary user assigned (blank) are treated as intentionally shared/lab/loaner
         devices and are SKIPPED - never renamed based on absence of a primary user.
-      - Devices already assigned to the MRTx_LabLoanerMachines / MRTx_EnterpriseLoanerMachines Entra
+      - Devices already assigned to the YourOrg_LabLoanerMachines / YourOrg_EnterpriseLoanerMachines Entra
         groups are always skipped, same exclusion as the local platform script's assignment scope.
       - ACF computers are always skipped: any device whose name contains an ACF token
-        (MRTX-BOS-ACF-01, MRTX-ACF-LAP-02, ...) or whose primary user is acf@.
-      - Named exceptions are always skipped (Odyssey_LabPC, MRTX-ITDESK-PC, MRTX-BSL-SPARE1,
-        LAPTOP-SC6HAJHB, LAPTOP-RCM5IDE0, LAPTOP-5NCR4B5L).
+        (ORGX-BOS-ACF-01, ORGX-ACF-LAP-02, ...) or whose primary user is contractor@.
+      - Named exceptions are always skipped (configure `$excludedDeviceNames` in the script).
       - Primary users whose mailbox local-part is lab, lab2, lab3, lab4, and so on are always skipped.
       - The primary user comes from the assigned-user relationship (/managedDevices/{id}/users),
         which is what the device blade shows. On this tenant it currently matches the summary
@@ -27,12 +26,12 @@
       - Devices whose last check-in is missing or older than 45 days are skipped.
       - Hybrid Entra-joined devices are skipped and logged - Microsoft Graph's setDeviceName action
         does not support hybrid-joined Windows devices (cloud-native/Azure AD joined only).
-      - For devices named MRTX-<user>-<model...> (model may itself contain hyphens, e.g. X9-14), the
+      - For devices named ORGX-<user>-<model...> (model may itself contain hyphens, e.g. X9-14), the
         existing model segment is preserved verbatim and only the <user> segment is recomputed from
         the current primary user. This avoids needing a "friendly model name" from Graph, which does
         not exist there (Graph only exposes the raw hardware model/MTM code, e.g. '20U90030US').
       - For devices that don't fit that pattern at all (legacy names, DESKTOP-xxxx, no-prefix names)
-        but DO have a primary user, the fallback model token is the literal 'PC': MRTX-<user>-PC.
+        but DO have a primary user, the fallback model token is the literal 'PC': ORGX-<user>-PC.
       - Devices whose name already matches the computed target are left untouched (no-op).
 
     Rename is issued via POST /beta/deviceManagement/managedDevices/{id}/setDeviceName, which is the
@@ -51,8 +50,8 @@
     Actually perform the renames. Without this switch the script always runs as a dry run.
 
 .PARAMETER IncludeLegacyNames
-    Also rename devices that don't fit the MRTX-<user>-<model> pattern (DESKTOP-xxxx, no-prefix
-    legacy names, etc.) using the MRTX-<user>-PC fallback, as long as they have a primary user.
+    Also rename devices that don't fit the ORGX-<user>-<model> pattern (DESKTOP-xxxx, no-prefix
+    legacy names, etc.) using the ORGX-<user>-PC fallback, as long as they have a primary user.
 
 .EXAMPLE
     .\Sync-DeviceRenamePrimaryUser.ps1
@@ -60,38 +59,44 @@
 
 .EXAMPLE
     .\Sync-DeviceRenamePrimaryUser.ps1 -IncludeLegacyNames -Apply
-    Applies renames for both drifted MRTX-pattern names and legacy non-conforming names.
+    Applies renames for both drifted ORGX-pattern names and legacy non-conforming names.
 #>
 [CmdletBinding()]
 param(
     [switch]$Apply,
-    [switch]$IncludeLegacyNames
+    [switch]$IncludeLegacyNames,
+    [string]$M365AuthScriptPath = (Join-Path $PSScriptRoot '..\Ensure-M365Admin.ps1')
 )
 
+
+$OrgName = 'YourOrg'
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 ######### Settings (kept in sync with DeviceRename-PlatformScript\deviceRename.ps1) #########
-$namePrefix = 'MRTX'
+$namePrefix = 'ORGX'
 $maxNetBiosLength = 15
 $legacyModelFallback = 'PC'
-$exclusionGroupNames = @('MRTx_LabLoanerMachines', 'MRTx_EnterpriseLoanerMachines')
+$exclusionGroupNames = @('YourOrg_LabLoanerMachines', 'YourOrg_EnterpriseLoanerMachines')
 $excludedNameToken = 'ACF'
 $excludedPrimaryUser = 'acf'
 $excludedDeviceNames = @(
-    'Odyssey_LabPC',
-    'MRTX-ITDESK-PC',
-    'MRTX-BSL-SPARE1',
-    'LAPTOP-SC6HAJHB',
-    'LAPTOP-RCM5IDE0',
-    'LAPTOP-5NCR4B5L'
+    'Example-LabPC',
+    'ORGX-TESTDESK-PC',
+    'ORGX-BSL-SPARE1',
+    'EXAMPLE-LAPTOP-01',
+    'EXAMPLE-LAPTOP-02',
+    'EXAMPLE-LAPTOP-03'
 )
 # lab, lab2, lab3, lab4, ... (not labels like labloaner)
 $excludedLabUserPattern = '^(?i)lab\d*$'
 $staleCheckInDays = 45
 ###############################################################################################
 
-. 'C:\Users\Admin-JonKean\Desktop\Powershell\Ensure-M365Admin.ps1'
+if (-not (Test-Path -LiteralPath $M365AuthScriptPath)) {
+    throw "M365 authentication helper not found: $M365AuthScriptPath"
+}
+. $M365AuthScriptPath
 
 function Get-AllPages {
     param([Parameter(Mandatory)][string]$Uri, [hashtable]$Headers)

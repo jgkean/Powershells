@@ -1,18 +1,30 @@
 #Requires -Version 5.1
+<#
+.SYNOPSIS
+    Installs per-user Windows shell preferences (taskbar, classic context menu) via logon scheduled task.
+
+.DESCRIPTION
+    Modes: Install (SYSTEM), User (current user), Validate, Remove. State under ProgramData and HKLM.
+
+.NOTES
+    Set `$OrgName` before deployment. Log: C:\ProgramData\<OrgName>\Logs\WindowsShellPreferences.log
+#>
 [CmdletBinding()]
 param(
     [ValidateSet('Install', 'User', 'Validate', 'Remove')]
     [string]$Mode = 'Install'
 )
 
+
+$OrgName = 'YourOrg'
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $script:Version = '1.0.0'
-$script:StateRoot = 'C:\ProgramData\MonteRosa\WindowsShellPreferences'
-$script:InstalledScript = Join-Path $script:StateRoot 'Set-MonteRosaWindowsShellPreferences.ps1'
-$script:LogPath = 'C:\ProgramData\MonteRosa\Logs\WindowsShellPreferences.log'
-$script:TaskName = 'Monte Rosa - Windows Shell Preferences'
+$script:StateRoot = "C:\ProgramData\$OrgName\WindowsShellPreferences"
+$script:InstalledScript = Join-Path $script:StateRoot 'Set-OrgWindowsShellPreferences.ps1'
+$script:LogPath = "C:\ProgramData\$OrgName\Logs\WindowsShellPreferences.log"
+$script:TaskName = 'Your Org - Windows Shell Preferences'
 $script:ClassicMenuClsid = '{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}'
 
 function Write-Log {
@@ -162,9 +174,9 @@ switch ($Mode) {
     'Install' {
         Install-UserLogonTask
         Invoke-ForAllProfiles -Action { param($root) Set-ShellPreferences -HiveRoot $root }
-        New-Item -Path 'HKLM:\SOFTWARE\MonteRosa\WindowsShellPreferences' -Force | Out-Null
-        New-ItemProperty -Path 'HKLM:\SOFTWARE\MonteRosa\WindowsShellPreferences' -Name Version -Value $script:Version -PropertyType String -Force | Out-Null
-        New-ItemProperty -Path 'HKLM:\SOFTWARE\MonteRosa\WindowsShellPreferences' -Name LastRunUtc -Value ([DateTime]::UtcNow.ToString('o')) -PropertyType String -Force | Out-Null
+        New-Item -Path "HKLM:\SOFTWARE\$OrgName\WindowsShellPreferences" -Force | Out-Null
+        New-ItemProperty -Path "HKLM:\SOFTWARE\$OrgName\WindowsShellPreferences" -Name Version -Value $script:Version -PropertyType String -Force | Out-Null
+        New-ItemProperty -Path "HKLM:\SOFTWARE\$OrgName\WindowsShellPreferences" -Name LastRunUtc -Value ([DateTime]::UtcNow.ToString('o')) -PropertyType String -Force | Out-Null
         Write-Log 'Shell preferences installed. They apply to each user at logon.'
     }
     'User' {
@@ -185,7 +197,7 @@ switch ($Mode) {
         Unregister-ScheduledTask -TaskName $script:TaskName -Confirm:$false -ErrorAction SilentlyContinue
         Invoke-ForAllProfiles -Action { param($root) Remove-ShellPreferences -HiveRoot $root }
         Remove-Item -LiteralPath $script:StateRoot -Recurse -Force -ErrorAction SilentlyContinue
-        Remove-Item -LiteralPath 'HKLM:\SOFTWARE\MonteRosa\WindowsShellPreferences' -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath "HKLM:\SOFTWARE\$OrgName\WindowsShellPreferences" -Recurse -Force -ErrorAction SilentlyContinue
         Write-Log 'Shell preference enforcement removed.'
     }
 }

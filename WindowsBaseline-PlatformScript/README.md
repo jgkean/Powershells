@@ -1,8 +1,8 @@
-# Monte Rosa Windows Baseline
+# Your Org Windows Baseline
 
 Comprehensive Windows 11 cleanup and configuration script for OOBE or Intune:
 
-`Set-MonteRosaWindowsBaseline.ps1`
+`Set-OrgWindowsBaseline.ps1`
 
 The PowerShell file is the only runtime payload. It supports Windows 11 Pro and
 Enterprise, including mixed 24H2/25H2 environments.
@@ -30,25 +30,25 @@ Enterprise, including mixed 24H2/25H2 environments.
 ## Elevated local testing
 
 ```powershell
-cd C:\Users\Admin-JonKean\Desktop\IntuneDeploy\WindowsBaseline-PlatformScript
+cd C:\Scripts\IntuneDeploy\WindowsBaseline-PlatformScript
 
 # Read-only inventory and safety report
-.\Set-MonteRosaWindowsBaseline.ps1 -Mode Audit
+.\Set-OrgWindowsBaseline.ps1 -Mode Audit
 
 # Preview intended changes
-.\Set-MonteRosaWindowsBaseline.ps1 -Mode Apply -WhatIf
+.\Set-OrgWindowsBaseline.ps1 -Mode Apply -WhatIf
 
 # Apply without attempting the OOBE network bypass
-.\Set-MonteRosaWindowsBaseline.ps1 -Mode Apply
+.\Set-OrgWindowsBaseline.ps1 -Mode Apply
 
 # Verify machine-level compliance
-.\Set-MonteRosaWindowsBaseline.ps1 -Mode Validate
+.\Set-OrgWindowsBaseline.ps1 -Mode Validate
 ```
 
 Reports and logs:
 
-- `C:\ProgramData\MonteRosa\WindowsBaseline\*.json`
-- `C:\ProgramData\MonteRosa\Logs\WindowsBaseline.log`
+- `C:\ProgramData\YourOrg\WindowsBaseline\*.json`
+- `C:\ProgramData\YourOrg\Logs\WindowsBaseline.log`
 
 After applying to a computer with an active user session, sign out and back in
 so Explorer reloads known folders, taskbar settings, and shell extensions.
@@ -58,8 +58,8 @@ so Explorer reloads known folders, taskbar settings, and shell extensions.
 At OOBE, press Shift+F10 and locate the USB drive containing the script:
 
 ```cmd
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "D:\Set-MonteRosaWindowsBaseline.ps1" -Mode Audit
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "D:\Set-MonteRosaWindowsBaseline.ps1" -Mode Apply -EnableOobeNetworkBypass
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "D:\Set-OrgWindowsBaseline.ps1" -Mode Audit
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "D:\Set-OrgWindowsBaseline.ps1" -Mode Apply -EnableOobeNetworkBypass
 ```
 
 If the safety and enrollment checks pass, the script sets the registry
@@ -83,11 +83,11 @@ Recommended settings:
 Create a new platform script:
 
 ```powershell
-cd C:\Users\Admin-JonKean\Desktop\IntuneDeploy
+cd C:\Scripts\IntuneDeploy
 
 .\Invoke-IntuneManagement.ps1 -Op PlatformScript `
-  -ScriptPath '.\WindowsBaseline-PlatformScript\Set-MonteRosaWindowsBaseline.ps1' `
-  -DisplayName 'Monte Rosa Windows Baseline 1.0.0' `
+  -ScriptPath '.\WindowsBaseline-PlatformScript\Set-OrgWindowsBaseline.ps1' `
+  -DisplayName 'Your Org Windows Baseline 1.0.0' `
   -Description 'Business-safe Windows 11 cleanup, guarded OneDrive removal, shell baseline, and AC power configuration.' `
   -ScriptRunAs system
 ```
@@ -97,7 +97,7 @@ therefore never attempts that phase.
 
 ## Result states
 
-`HKLM:\SOFTWARE\MonteRosa\WindowsBaseline`
+`HKLM:\SOFTWARE\YourOrg\WindowsBaseline`
 
 - `State=Complete`: all safety-critical phases completed.
 - `State=Blocked`: redirected OneDrive data or another critical error prevented

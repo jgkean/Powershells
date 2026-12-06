@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 
 SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
 )
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-tableparent.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-tableparent.flow"
 )
 
 KEEP_THROUGH = "Dhhm3dsox8"  # last eligibility Continue If
@@ -60,7 +60,7 @@ def main() -> None:
     comment["node"]["model"]["comments"] = {
         "title": "Next: Search Rows + For Each",
         "markdown": (
-            "After this eligibility check, add Tables Search Rows on MRT Holidays 2026, "
+            "After this eligibility check, add Tables Search Rows on Org Holidays 2026, "
             "then List For Each calling Stamp one holiday row.\n"
             "Do not turn on the Office 365 assigned trigger."
         ),
@@ -69,8 +69,8 @@ def main() -> None:
     flo["name"] = "Stamp holidays for one user (table parent)"
     flo["description"] = (
         "Eligibility + Graph user/city/attr3 only. Add Search Rows + For Each in the console. "
-        "Test: upn=mpolo@monterosatx.com allow_temp=true. "
-        "Assign MRT Holiday Calendar on the three GET Raw Request cards. Trigger stays off."
+        "Test: upn=user.test@example.com allow_temp=true. "
+        "Assign Org Holiday Calendar on the three GET Raw Request cards. Trigger stays off."
     )
     flo["data"]["active_version_external_id"] = None
     flo["data"]["display"]["preview"] = [

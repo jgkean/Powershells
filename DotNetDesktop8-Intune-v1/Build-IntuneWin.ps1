@@ -1,4 +1,11 @@
 #Requires -Version 5.1
+<#
+.SYNOPSIS
+    Packages this folder into a .intunewin using Microsoft IntuneWinAppUtil.exe.
+
+.NOTES
+    Expects package-config.psd1, installer under Files\, and IntuneWinAppUtil.exe in the repo parent.
+#>
 [CmdletBinding()]
 param()
 Set-StrictMode -Version Latest

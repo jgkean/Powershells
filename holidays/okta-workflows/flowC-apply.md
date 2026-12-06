@@ -1,6 +1,6 @@
 # Flow C — Stamp All Company from table
 
-Paste-ready apply notes for the already-saved **Unnamed** helper in folder **MRT Holidays All Company blast**. Empty-first save is already done. Apply cards only on that saved flow. Leave **OFF**. Never auto-on.
+Paste-ready apply notes for the already-saved **Unnamed** helper in folder **Org Holidays All Company blast**. Empty-first save is already done. Apply cards only on that saved flow. Leave **OFF**. Never auto-on.
 
 This agent did **not** open the designer, `cursor-ide-browser`, or any Workflows tab. Do not run `flowC-builder.js` while Flow B’s designer is the active builder.
 
@@ -11,13 +11,13 @@ This agent did **not** open the designer, `cursor-ide-browser`, or any Workflows
 | Name | **Stamp All Company from table** |
 | Type | Manual Helper |
 | State | **OFF** (do not toggle) |
-| Folder | MRT Holidays All Company blast `01M2KV5NG0HPJY42MFTF80ZPAC` (group_id 183529, org 1185) |
+| Folder | Org Holidays All Company blast `YourOktaFolderId` (group_id 183529, org 1185) |
 | floId | **Likely 471443** — confirm from the builder after open (`b._id` in the script status). Do not `GET /app/api/flo/471443` from a browser this script does not own. |
 | Calls | Flow B **Stamp table holidays for one user** floId **471444** |
-| Graph | GET All Company members `3ca53ebf-89de-4060-9557-e32443e2b7e1` |
-| Connection | **MRT Holiday Calendar** via `setConfig(171697)` on the Raw Request (same as Flow B) |
+| Graph | GET All Company members `00000000-0000-0000-0000-000000000012` |
+| Connection | **Org Holiday Calendar** via `setConfig(171697)` on the Raw Request (same as Flow B) |
 
-Frozen (do not open): live MRT Holiday Calendar flows 471432 / 471424 / 471430. Frozen while the other agent works: Flow B designer `52e85eb4-cd29-4f39-b281-57f064335ef7` / floId 471444.
+Frozen (do not open): live Org Holiday Calendar flows 471432 / 471424 / 471430. Frozen while the other agent works: Flow B designer `52e85eb4-cd29-4f39-b281-57f064335ef7` / floId 471444.
 
 ## How to find the Unnamed builder UUID
 
@@ -52,7 +52,7 @@ A flow may have only **one** For Each. Two For Each cards fail `INVALID_SINK`. R
 
 1. Optional helper input `next_url`.
 2. If `next_url` is empty, GET  
-   `https://graph.microsoft.com/v1.0/groups/3ca53ebf-89de-4060-9557-e32443e2b7e1/members?$select=id,mail,userPrincipalName&$top=999`
+   `https://graph.microsoft.com/v1.0/groups/00000000-0000-0000-0000-000000000012/members?$select=id,mail,userPrincipalName&$top=999`
 3. If `next_url` is set, GET that URL as-is (Graph `@odata.nextLink`, including `$skiptoken`). Do not append `$select` again.
 4. Parse body → Object Get `value` → **one** For Each (Ignore Errors) → Flow B `471444`.
 5. Object Get `@odata.nextLink`. After the For Each, Continue If that link is not empty → **Call Flow C** with `next_url` = the link (same flo, usually `b._id` / 471443).

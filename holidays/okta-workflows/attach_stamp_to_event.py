@@ -14,13 +14,13 @@ import uuid
 from pathlib import Path
 
 EVENT_SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\OnOffice365AssignedEvent.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\OnOffice365AssignedEvent.flow"
 )
 STAMP_SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
 )
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\OnOffice365AssignedEvent-stamp.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\OnOffice365AssignedEvent-stamp.flow"
 )
 
 ALPHABET = string.ascii_letters + string.digits + "-_"

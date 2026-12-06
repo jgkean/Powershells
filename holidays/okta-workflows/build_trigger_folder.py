@@ -11,14 +11,14 @@ from datetime import date, timedelta
 from pathlib import Path
 
 MAILBOXID = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
 )
 EVENT_SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\MRT-Holiday-Calendar.folder"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\Org-Holiday-Calendar.folder"
 )
-CSV_PATH = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\mrt-holidays-2026.csv")
+CSV_PATH = Path(r"C:\Scripts\Powershells\holidays\org-holidays-sample-2026.csv")
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\MRT-Holiday-Calendar-trigger.folder"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\Org-Holiday-Calendar-trigger.folder"
 )
 ALPHABET = string.ascii_letters + string.digits + "-_"
 TODAY = date(2026, 9, 15)
@@ -227,7 +227,7 @@ def build_one(kind: str, event_card: dict, okta_cfg: dict, graph_cfg: dict) -> d
             "LEAVE OFF. Fires on User Assigned to Application. allow_temp=false. "
             "Stamps remaining Boston holidays when city is Boston. "
             "After import: Okta connection on the event card, choose Office 365, "
-            "MRT Holiday Calendar on every Raw Request."
+            "Org Holiday Calendar on every Raw Request."
         )
     else:
         flo["name"] = "On Office 365 assigned (Basel)"
@@ -252,7 +252,7 @@ def main() -> None:
     okta_cfg = evpack["data"]["configs"]["34b6ada4-efcb-4987-bd9f-28c0e29e8713"]
     graph_cfg = {
         "id": "513ccb34-de21-415b-af32-9aa0ae67ef6e",
-        "name": "MRT Holiday Calendar",
+        "name": "Org Holiday Calendar",
         "module": "httpfunctions",
         "data": None,
     }
@@ -276,7 +276,7 @@ def main() -> None:
                 GROUP: {
                     "id": GROUP,
                     "data": {
-                        "name": "MRT Holiday Calendar",
+                        "name": "Org Holiday Calendar",
                         "description": "Office 365 assigned holiday stamp. Keep trigger flows OFF until approved.",
                         "media_uri": "",
                     },

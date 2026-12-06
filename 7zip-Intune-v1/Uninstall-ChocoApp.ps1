@@ -1,6 +1,12 @@
 #Requires -RunAsAdministrator
 #Requires -Version 5.1
+<#
+.SYNOPSIS
+    Uninstalls the Chocolatey package(s) defined in choco-package.psd1 for the 7-Zip Intune wrapper.
 
+.NOTES
+    Exit 0 when Chocolatey is absent or uninstall succeeds (including reboot codes 1641/3010).
+#>
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 

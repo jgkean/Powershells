@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Applies the Monte Rosa Windows 11 workstation baseline.
+    Applies the Your Org Windows 11 workstation baseline.
 
 .DESCRIPTION
     Idempotent Windows 11 cleanup and configuration script designed for either:
@@ -22,21 +22,21 @@
     of Autopilot, Entra/domain join, or MDM enrollment is present.
 
 .EXAMPLE
-    .\Set-MonteRosaWindowsBaseline.ps1 -Mode Audit
+    .\Set-OrgWindowsBaseline.ps1 -Mode Audit
 
 .EXAMPLE
-    .\Set-MonteRosaWindowsBaseline.ps1 -Mode Apply
+    .\Set-OrgWindowsBaseline.ps1 -Mode Apply
 
 .EXAMPLE
-    .\Set-MonteRosaWindowsBaseline.ps1 -Mode Apply -EnableOobeNetworkBypass
+    .\Set-OrgWindowsBaseline.ps1 -Mode Apply -EnableOobeNetworkBypass
 
 .EXAMPLE
-    .\Set-MonteRosaWindowsBaseline.ps1 -Mode Validate
+    .\Set-OrgWindowsBaseline.ps1 -Mode Validate
 
 .NOTES
-    Log:    C:\ProgramData\MonteRosa\Logs\WindowsBaseline.log
-    State:  HKLM:\SOFTWARE\MonteRosa\WindowsBaseline
-    Script: C:\ProgramData\MonteRosa\WindowsBaseline\Set-MonteRosaWindowsBaseline.ps1
+    Log:    C:\ProgramData\YourOrg\Logs\WindowsBaseline.log
+    State:  HKLM:\SOFTWARE\YourOrg\WindowsBaseline
+    Script: C:\ProgramData\YourOrg\WindowsBaseline\Set-OrgWindowsBaseline.ps1
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
@@ -50,17 +50,19 @@ param(
     [switch]$NoRestart
 )
 
+$OrgName = 'YourOrg'
+
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $script:Version = '1.0.0'
 $script:SourceScriptPath = $PSCommandPath
-$script:StateRoot = 'C:\ProgramData\MonteRosa\WindowsBaseline'
-$script:InstalledScript = Join-Path $script:StateRoot 'Set-MonteRosaWindowsBaseline.ps1'
-$script:MachineLog = 'C:\ProgramData\MonteRosa\Logs\WindowsBaseline.log'
+$script:StateRoot = "C:\ProgramData\$OrgName\WindowsBaseline"
+$script:InstalledScript = Join-Path $script:StateRoot 'Set-OrgWindowsBaseline.ps1'
+$script:MachineLog = "C:\ProgramData\$OrgName\Logs\WindowsBaseline.log"
 $script:LogFile = $script:MachineLog
-$script:RegistryRoot = 'HKLM:\SOFTWARE\MonteRosa\WindowsBaseline'
-$script:TaskName = 'Monte Rosa - Windows Baseline User Settings'
+$script:RegistryRoot = "HKLM:\SOFTWARE\$OrgName\WindowsBaseline"
+$script:TaskName = 'Your Org - Windows Baseline User Settings'
 $script:TaskPath = '\'
 $script:ApplyChanges = -not [bool]$WhatIfPreference
 $script:Findings = [System.Collections.Generic.List[object]]::new()
@@ -100,7 +102,7 @@ $script:RemoveAppPatterns = @(
 function Initialize-Logging {
     if ($Mode -eq 'User') {
         try {
-            $userLogRoot = Join-Path $env:LOCALAPPDATA 'MonteRosa\Logs'
+            $userLogRoot = Join-Path $env:LOCALAPPDATA "$OrgName\Logs"
             if (-not (Test-Path -LiteralPath $userLogRoot)) {
                 New-Item -ItemType Directory -Path $userLogRoot -Force | Out-Null
             }
@@ -1173,7 +1175,7 @@ function Install-LocalCopyAndUserTask {
 
     $sourceCandidate = $script:SourceScriptPath
     if ([string]::IsNullOrWhiteSpace($sourceCandidate) -and -not [string]::IsNullOrWhiteSpace($PSScriptRoot)) {
-        $sourceCandidate = Join-Path $PSScriptRoot 'Set-MonteRosaWindowsBaseline.ps1'
+        $sourceCandidate = Join-Path $PSScriptRoot 'Set-OrgWindowsBaseline.ps1'
     }
 
     if (-not [string]::IsNullOrWhiteSpace($sourceCandidate) -and (Test-Path -LiteralPath $sourceCandidate -PathType Leaf)) {
@@ -1381,7 +1383,7 @@ function Invoke-OobeNetworkBypassIfEligible {
     }
 
     Write-BaselineLog 'Restarting in 10 seconds so OOBE can expose the offline setup path.'
-    & shutdown.exe /r /t 10 /c 'Monte Rosa Windows baseline completed; restarting OOBE.' /f | Out-Null
+    & shutdown.exe /r /t 10 /c 'Your Org Windows baseline completed; restarting OOBE.' /f | Out-Null
 }
 
 function Get-BaselineSnapshot {

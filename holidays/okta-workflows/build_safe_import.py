@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-ROOT = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows")
+ROOT = Path(r"C:\Scripts\Powershells\holidays\okta-workflows")
 HELPER_UUID = str(uuid4())
 EVENT_UUID = str(uuid4())
 LIVE_TABLE = "840d222b-a65d-4b63-aa67-57ed0f3126b2"
@@ -39,7 +39,7 @@ def main() -> None:
     helper["name"] = "Add One Holiday Event to Calendar"
     helper["description"] = (
         "LEAVE OFF. POST one all-day holiday. Inputs: user_id, subject, showAs "
-        "(oof home / free other), date, end_date, client_id. Remap MRT Holiday "
+        "(oof home / free other), date, end_date, client_id. Remap Org Holiday "
         "Calendar after import. Add Date Add in designer if end_date is not passed."
     )
     helper["data"]["id"] = None
@@ -93,9 +93,9 @@ def main() -> None:
     event_flo["name"] = "Add Holiday Events for One User"
     event_flo["description"] = (
         "LEAVE OFF. Office 365 assigned -> city/userType Continue If -> "
-        "MRT Holidays 2026 date>=today -> For Each helper. After import: add Okta "
+        "Org Holidays 2026 date>=today -> For Each helper. After import: add Okta "
         "Read User, remap table + connections, Call Flow if For Each is empty, "
-        "Office 365 instance 0oarjbsezUhHMbOwP5d6."
+        "Office 365 instance YourO365AppInstanceId."
     )
     event_flo["data"]["id"] = None
     event_flo["data"]["uuid"] = EVENT_UUID

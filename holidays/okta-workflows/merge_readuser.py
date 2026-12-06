@@ -11,7 +11,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows")
+ROOT = Path(r"C:\Scripts\Powershells\holidays\okta-workflows")
 HELPER_UUID = "a1d90c4e-6b27-4f13-8e5a-2c7b9f04d831"
 EVENT_UUID = "98e7da21-5165-4f25-840e-848d2a54e2b4"
 OKTA_STUB = "1fdf9339-9cd1-4339-92ba-f88878a523a5"
@@ -53,9 +53,9 @@ def main() -> None:
 
     desc = (
         "LEAVE OFF. Office 365 assigned -> Okta Read User (city, userType, login) "
-        "-> remaining MRT Holidays 2026 rows -> For Each Add One Holiday Event. "
-        "After import: remap Okta + MRT Holiday Calendar 171697, Office 365 instance "
-        "0oarjbsezUhHMbOwP5d6, Date Add for exclusive end, drag event Okta User.ID "
+        "-> remaining Org Holidays 2026 rows -> For Each Add One Holiday Event. "
+        "After import: remap Okta + Org Holiday Calendar 171697, Office 365 instance "
+        "YourO365AppInstanceId, Date Add for exclusive end, drag event Okta User.ID "
         "into Read User."
     )
     flo["name"] = "Add Holiday Events for One User"

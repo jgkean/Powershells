@@ -1,17 +1,17 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Read-only Graph check of MRT holiday events vs future CSV rows.
+    Read-only Graph check of Org holiday events vs future CSV rows.
 
 .DESCRIPTION
-    Lists MRT-Holiday / Holiday calendar events for one user, compares them to
-    mrt-holidays-2026.csv rows on or after -OnOrAfter, and prints present vs
+    Lists Org-Holiday / Holiday calendar events for one user, compares them to
+    org-holidays-sample-2026.csv rows on or after -OnOrAfter, and prints present vs
     missing plus showAs and transactionId.
 
     GET only. Never deletes, never POSTs, never PATCHes calendar events.
 
 .PARAMETER User
-    UPN or Graph user id (mpolo@monterosatx.com or ec7a153d-...).
+    UPN or Graph user id (for example user.test@example.com).
 
 .PARAMETER HolidayCsv
     Canonical holiday table export.
@@ -29,17 +29,17 @@
     Optional path to write a snapshot of the comparison.
 
 .EXAMPLE
-    .\Verify-HolidayBlastTests.ps1 -User mpolo@monterosatx.com
+    .\Verify-HolidayBlastTests.ps1 -User user.test@example.com
 
 .EXAMPLE
-    .\Verify-HolidayBlastTests.ps1 -User 7d7ff415-726e-46ab-a510-df1090bebae8
+    .\Verify-HolidayBlastTests.ps1 -User 00000000-0000-0000-0000-000000000010
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
     [string]$User,
 
-    [string]$HolidayCsv = (Join-Path $PSScriptRoot '..\mrt-holidays-2026.csv'),
+    [string]$HolidayCsv = (Join-Path $PSScriptRoot '..\org-holidays-sample-2026-7.csv'),
 
     [string]$OnOrAfter = '2026-09-15',
 
@@ -92,8 +92,8 @@ function Test-HolidayEvent {
     param($Event)
     $subject = [string](Get-Prop $Event 'subject')
     $tid = [string](Get-Prop $Event 'transactionId')
-    if (-not (Test-Blank $tid) -and $tid -like 'MRT-Holiday-*') { return $true }
-    if ($subject -like 'Holiday:*' -or $subject -like 'Holiday -*' -or $subject -like '*MRT-Holiday*') { return $true }
+    if (-not (Test-Blank $tid) -and $tid -like 'Org-Holiday-*') { return $true }
+    if ($subject -like 'Holiday:*' -or $subject -like 'Holiday -*' -or $subject -like '*Org-Holiday*') { return $true }
     if ($subject -match '(?i)holiday|year-end closure|thanksgiving|indigenous') { return $true }
     return $false
 }
@@ -372,7 +372,7 @@ if ($extras.Count -gt 0) {
     }
 }
 
-$tg = @($compare | Where-Object { $_.ClientId -eq 'MRT-Holiday-2026-11-26' })
+$tg = @($compare | Where-Object { $_.ClientId -eq 'Org-Holiday-2026-11-26' })
 if ($tg.Count -gt 0) {
     Write-Host ''
     Write-Host '=== Flow A Thanksgiving anchor (2026-11-26) ===' -ForegroundColor Cyan

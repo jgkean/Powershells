@@ -1,7 +1,7 @@
 {
   "site": "Boston",
   "cityMatch": [ "Boston" ],
-  "source": "MRTx 2026 Holiday Schedule - BOSTON",
+  "source": "YourOrg 2026 Holiday Schedule - BOSTON",
   "holidays": [
     {
       "name": "2025 Company Year-End Closure",

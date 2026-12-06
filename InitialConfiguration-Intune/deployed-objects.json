@@ -1,23 +1,23 @@
 ﻿{
     "Group":  {
-                  "id":  "24bf5088-5f01-46d9-acd0-d12a81561ba9",
-                  "displayName":  "JK Intune Deployment Perfecting"
+                  "id":  "00000000-0000-0000-0000-000000000001",
+                  "displayName":  "Your Org Intune Pilot Group"
               },
     "CoreUxPolicy":  {
-                         "id":  "6bed7b41-955c-4d14-a524-39b0386578ca",
-                         "name":  "Monte Rosa - Windows 11 Core UX"
+                         "id":  "00000000-0000-0000-0000-000000000002",
+                         "name":  "Your Org - Windows 11 Core UX"
                      },
     "TaskViewProfile":  {
-                            "id":  "65c98e95-1694-43e6-a897-f75c52d0ed42",
-                            "name":  "Monte Rosa - Windows 11 Hide Task View"
+                            "id":  "00000000-0000-0000-0000-000000000003",
+                            "name":  "Your Org - Windows 11 Hide Task View"
                         },
     "OfficeTaskbarPolicy":  {
-                                "id":  "a4b7ef4b-197f-48a5-9e43-52818ae044e8",
-                                "name":  "Monte Rosa - Office Taskbar Pins"
+                                "id":  "00000000-0000-0000-0000-000000000004",
+                                "name":  "Your Org - Office Taskbar Pins"
                             },
     "OfficeOsFilter":  {
-                           "id":  "dfbfe24f-daaf-478c-9328-f2ab0dc4cb74",
-                           "name":  "Monte Rosa - Windows 11 24H2 and 25H2"
+                           "id":  "00000000-0000-0000-0000-000000000005",
+                           "name":  "Your Org - Windows 11 24H2 and 25H2"
                        },
     "ProductionAssignment":  "NONE - explicit approval required",
     "DeployedUtc":  "2026-08-21T16:00:48.7356716Z"

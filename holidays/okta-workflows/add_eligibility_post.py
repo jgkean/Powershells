@@ -8,10 +8,10 @@ import string
 from pathlib import Path
 
 SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser (1).flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser (1).flow"
 )
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-eligibility-post.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-eligibility-post.flow"
 )
 ALPHABET = string.ascii_letters + string.digits + "-_"
 
@@ -61,7 +61,7 @@ EVENT_JSON = (
     '  "subject": "Holiday: Indigenous People\'s Day",\n'
     '  "isAllDay": true,\n'
     '  "showAs": "busy",\n'
-    '  "transactionId": "MRT-Holiday-2026-10-12",\n'
+    '  "transactionId": "Org-Holiday-2026-10-12",\n'
     '  "start": { "dateTime": "2026-10-12T00:00:00.0000000", "timeZone": "UTC" },\n'
     '  "end": { "dateTime": "2026-10-13T00:00:00.0000000", "timeZone": "UTC" }\n'
     "}"
@@ -285,7 +285,7 @@ def main() -> None:
         (
             "Stop unless city is Boston or Basel AND attr3 is Full Time, Intern, "
             "or ONSITE Contractor. Temp is allowed only when allow_temp is true "
-            "(Marco Polo test). Production trigger must pass allow_temp=false."
+            "(Test User test). Production trigger must pass allow_temp=false."
         ),
     )
     city_if = clone_continue_if(
@@ -314,7 +314,7 @@ def main() -> None:
         "First write: one remaining holiday",
         (
             "Posts only Indigenous People's Day 2026-10-12 as Busy on a Boston mailbox.\n"
-            "transactionId=MRT-Holiday-2026-10-12 so a rerun does not create a duplicate.\n"
+            "transactionId=Org-Holiday-2026-10-12 so a rerun does not create a duplicate.\n"
             "Table For Each for the rest of the dates comes after this one event looks right.\n"
             "Do not turn on the Office 365 assigned trigger yet."
         ),
@@ -383,8 +383,8 @@ def main() -> None:
 
     flo["description"] = (
         "Eligibility + one remaining holiday POST. Test only: "
-        "upn=mpolo@monterosatx.com allow_temp=true. "
-        "Reassign connection MRT Holiday Calendar on every Raw Request card. "
+        "upn=user.test@example.com allow_temp=true. "
+        "Reassign connection Org Holiday Calendar on every Raw Request card. "
         "Do not turn on the Office 365 assigned trigger."
     )
     flo["data"]["active_version_external_id"] = None

@@ -9,10 +9,10 @@ import uuid
 from pathlib import Path
 
 SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
 )
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampOneHolidayRow.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampOneHolidayRow.flow"
 )
 ALPHABET = string.ascii_letters + string.digits + "-_"
 
@@ -293,7 +293,7 @@ def main() -> None:
     c0 = comment_card(
         "One row only",
         (
-            "Called by For Each later. Test with Marco Polo user id and an "
+            "Called by For Each later. Test with Test User user id and an "
             "already-stamped date (same transactionId, no duplicate).\n"
             "Parent flow still does eligibility + Graph user lookup."
         ),
@@ -352,10 +352,10 @@ def main() -> None:
     new_flo["id"] = flo_id
     new_flo["name"] = "Stamp one holiday row"
     new_flo["description"] = (
-        "POST one all-day holiday. Test: user_id=mpolo Graph id, "
+        "POST one all-day holiday. Test: user_id=<Graph-user-id>, "
         "subject=Holiday: Thanksgiving Day, showAs=busy, date=2026-11-26, "
-        "end_date=2026-11-27, client_id=MRT-Holiday-2026-11-26. "
-        "Assign MRT Holiday Calendar on the Raw Request card."
+        "end_date=2026-11-27, client_id=Org-Holiday-2026-11-26. "
+        "Assign Org Holiday Calendar on the Raw Request card."
     )
     new_flo["data"]["uuid"] = flo_id
     new_flo["data"]["id"] = None

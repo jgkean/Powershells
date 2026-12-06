@@ -5,10 +5,10 @@ import json
 from pathlib import Path
 
 SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-remaining.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-remaining.flow"
 )
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
 )
 
 HELPER = "LZvRubffwn"
@@ -58,8 +58,8 @@ def main() -> None:
 
     flo["description"] = (
         "Remaining Boston holiday POSTs. Mailbox GET uses user id, not UPN. "
-        "Test only: upn=mpolo@monterosatx.com allow_temp=true. "
-        "Reassign MRT Holiday Calendar on every Raw Request card. "
+        "Test only: upn=user.test@example.com allow_temp=true. "
+        "Reassign Org Holiday Calendar on every Raw Request card. "
         "Do not turn on the Office 365 assigned trigger."
     )
     flo["data"]["active_version_external_id"] = None

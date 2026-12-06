@@ -1,6 +1,6 @@
 (async function () {
   var FIRST_URL =
-    "https://graph.microsoft.com/v1.0/groups/3ca53ebf-89de-4060-9557-e32443e2b7e1/members?$select=id,mail,userPrincipalName&$top=999";
+    "https://graph.microsoft.com/v1.0/groups/00000000-0000-0000-0000-000000000012/members?$select=id,mail,userPrincipalName&$top=999";
   var FLOW_B_ID = 471444;
   var FLOW_A_ID = 471446;
   var FLOW_C_HINT = 471443;
@@ -204,7 +204,7 @@
     return {
       ok: false,
       refused: true,
-      refuseReason: "No safe Unnamed / Flow C builder. Do not run this on Flow A, Flow B, or live MRT Holiday Calendar flows.",
+      refuseReason: "No safe Unnamed / Flow C builder. Do not run this on Flow A, Flow B, or live Org Holiday Calendar flows.",
       builders: picked.rows,
       safe: picked.safe,
       stillOff: true,

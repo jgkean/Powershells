@@ -1,9 +1,23 @@
 #Requires -Version 5.1
+<#
+.SYNOPSIS
+    Validates that expected Intune initial-configuration policies are assigned to the pilot group.
+
+.DESCRIPTION
+    Writes a JSON summary of policy assignment state for review (path configurable via -OutputPath).
+
+.NOTES
+    Requires Microsoft Graph session from Ensure-M365Admin.ps1 when run interactively.
+#>
 [CmdletBinding()]
 param(
-    [string]$OutputPath = 'C:\ProgramData\MonteRosa\InitialConfiguration\Validation.json'
+    [string]$OrgName = 'YourOrg',
+    [string]$OutputPath = ''
 )
 
+if ([string]::IsNullOrWhiteSpace($OutputPath)) {
+    $OutputPath = "C:\ProgramData\$OrgName\InitialConfiguration\Validation.json"
+}
 $ErrorActionPreference = 'SilentlyContinue'
 $results = [System.Collections.Generic.List[object]]::new()
 
@@ -35,7 +49,7 @@ Add-Check 'Start aligned left' ($taskbarAlignment -eq 0) $taskbarAlignment '0'
 $classicPath = 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'
 Add-Check 'Classic context menu configured' (Test-Path -LiteralPath $classicPath) (Test-Path -LiteralPath $classicPath) 'True'
 
-$shellTask = Get-ScheduledTask -TaskName 'Monte Rosa - Windows Shell Preferences'
+$shellTask = Get-ScheduledTask -TaskName 'Your Org - Windows Shell Preferences'
 Add-Check 'Shell logon enforcement installed' ([bool]$shellTask) ([bool]$shellTask) 'True'
 
 $oneDriveExecutables = @(

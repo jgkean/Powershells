@@ -4,13 +4,21 @@
 *.txt.log
 
 # Exports and dumps (often contain tenant or user data)
-*.csv
 *.tsv
 *.xlsx
 *.xls
 *.xml.export
 exports/
 output/
+**/Output/
+*.intunewin
+__pycache__/
+*.pyc
+_b64_chunks/
+_v2_b64_chunks/
+# Keep sample holiday tables under holidays/
+!holidays/
+!holidays/**
 
 # Secrets and certificates
 .env

@@ -191,7 +191,7 @@
                           "check": false,
                           "type": "string",
                           "collection": false,
-                          "data": "0oarjbsezUhHMbOwP5d6",
+                          "data": "YourO365AppInstanceId",
                           "available": []
                         },
                         "required": false,

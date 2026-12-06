@@ -1,17 +1,30 @@
 #Requires -Version 5.1
+<#
+.SYNOPSIS
+    Creates or reuses Intune Settings Catalog and custom device configuration policies for initial UX pilot.
+
+.DESCRIPTION
+    Uses Microsoft Graph (via Ensure-M365Admin.ps1) to deploy Core UX, taskbar, and Office pin policies
+    to a pilot group. Idempotent: reuses policies that already exist by display name.
+
+.NOTES
+    Requires Graph permissions for device management configuration. Set `$OrgLabel` for policy name prefixes.
+    Not for production Autopilot groups unless explicitly intended.
+#>
 [CmdletBinding()]
 param(
-    [string]$GroupName = 'JK Intune Deployment Perfecting'
+    [string]$GroupName = 'Your Org Intune Pilot Group',
+    [string]$OrgLabel = 'Your Org',
+    [string]$M365AuthScriptPath = (Join-Path $PSScriptRoot '..\Ensure-M365Admin.ps1')
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$ensureM365 = 'C:\Users\Admin-JonKean\Desktop\Powershell\Ensure-M365Admin.ps1'
-if (-not (Test-Path -LiteralPath $ensureM365)) {
-    throw "M365 authentication helper not found: $ensureM365"
+if (-not (Test-Path -LiteralPath $M365AuthScriptPath)) {
+    throw "M365 authentication helper not found: $M365AuthScriptPath"
 }
-& $ensureM365 | Out-Null
+& $M365AuthScriptPath | Out-Null
 
 $graph = 'https://graph.microsoft.com/beta/deviceManagement'
 
@@ -133,7 +146,7 @@ function Set-CustomProfileAssignment {
 }
 
 function Get-OrCreateOfficeFilter {
-    $name = 'Monte Rosa - Windows 11 24H2 and 25H2'
+    $name = "$OrgLabel - Windows 11 24H2 and 25H2"
     # assignmentFilters does not reliably support OData displayName filters.
     $existing = @((Invoke-MgGraphRequest -Method GET -Uri "$graph/assignmentFilters").value |
         Where-Object { $_.displayName -eq $name }) | Select-Object -First 1
@@ -151,7 +164,7 @@ function Get-OrCreateOfficeFilter {
 }
 
 $corePolicy = New-ConfigurationPolicy -Body @{
-    name = 'Monte Rosa - Windows 11 Core UX'
+    name = "$OrgLabel - Windows 11 Core UX"
     description = 'Disables Widgets and OneDrive file sync. Pilot only; not assigned to Autopilot production.'
     platforms = 'windows10'
     technologies = 'mdm'
@@ -187,7 +200,7 @@ Set-ConfigurationPolicyAssignment -PolicyId $corePolicy.id -GroupId $group.id
 # Catalog. Keep it in its own custom profile rather than falling back to HKCU.
 $taskViewProfile = New-CustomProfile -Body @{
     '@odata.type' = '#microsoft.graph.windows10CustomConfiguration'
-    displayName = 'Monte Rosa - Windows 11 Hide Task View'
+    displayName = "$OrgLabel - Windows 11 Hide Task View"
     description = 'Supported Start CSP. Pilot only; Windows 11 22H2 and later.'
     omaSettings = @(
         @{
@@ -204,7 +217,7 @@ Set-CustomProfileAssignment -ProfileId $taskViewProfile.id -GroupId $group.id
 $layoutXml = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'TaskbarLayout.xml'))
 $officePolicy = New-CustomProfile -Body @{
     '@odata.type' = '#microsoft.graph.windows10CustomConfiguration'
-    displayName = 'Monte Rosa - Office Taskbar Pins'
+    displayName = "$OrgLabel - Office Taskbar Pins"
     description = 'Pins the new Outlook, Word, Excel, PowerPoint, and Teams. Does not pin Outlook (classic). PinGeneration allows user unpinning.'
     omaSettings = @(
         @{

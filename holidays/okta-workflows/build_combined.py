@@ -15,14 +15,14 @@ from datetime import date, timedelta
 from pathlib import Path
 
 SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-remaining-mailboxid.flow"
 )
-CSV_PATH = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\mrt-holidays-2026.csv")
+CSV_PATH = Path(r"C:\Scripts\Powershells\holidays\org-holidays-sample-2026.csv")
 IF_SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\MRT-Holiday-Calendar.pretty.json"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\Org-Holiday-Calendar.pretty.json"
 )
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-combined.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-combined.flow"
 )
 ALPHABET = string.ascii_letters + string.digits + "-_"
 TODAY = date(2026, 9, 15)
@@ -265,7 +265,7 @@ def main() -> None:
     flo["description"] = (
         "One helper for Boston and Basel. Home site Out of Office, other site Free. "
         "Official transactionId = client_id. allow_temp=false in production. "
-        "Assign MRT Holiday Calendar on every Raw Request. Leave OFF."
+        "Assign Org Holiday Calendar on every Raw Request. Leave OFF."
     )
     pack["created"] = "2026-09-15T23:10:00.000Z"
     OUT.write_text(json.dumps(pack, separators=(",", ":")), encoding="utf-8")

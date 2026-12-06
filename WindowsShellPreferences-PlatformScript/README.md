@@ -1,4 +1,4 @@
-# Monte Rosa Windows Shell Preferences
+# Your Org Windows Shell Preferences
 
 Applies the two Windows 11 user preferences that do not have supported Intune
 CSP settings:
@@ -14,22 +14,22 @@ then stages a scheduled task that reapplies both values at every user logon.
 - Run using logged-on credentials: **No**
 - Enforce script signature check: **No**
 - Run in 64-bit PowerShell: **Yes**
-- Pilot group: `JK Intune Deployment Perfecting`
+- Pilot group: `Your Org Intune Pilot Group`
 - Production assignment: none until explicit approval
 
 ## Commands
 
 ```powershell
-.\Set-MonteRosaWindowsShellPreferences.ps1 -Mode Install
-.\Set-MonteRosaWindowsShellPreferences.ps1 -Mode User
-.\Set-MonteRosaWindowsShellPreferences.ps1 -Mode Validate
-.\Set-MonteRosaWindowsShellPreferences.ps1 -Mode Remove
+.\Set-OrgWindowsShellPreferences.ps1 -Mode Install
+.\Set-OrgWindowsShellPreferences.ps1 -Mode User
+.\Set-OrgWindowsShellPreferences.ps1 -Mode Validate
+.\Set-OrgWindowsShellPreferences.ps1 -Mode Remove
 ```
 
-Log: `C:\ProgramData\MonteRosa\Logs\WindowsShellPreferences.log`
+Log: `C:\ProgramData\YourOrg\Logs\WindowsShellPreferences.log`
 
-State: `HKLM:\SOFTWARE\MonteRosa\WindowsShellPreferences`
+State: `HKLM:\SOFTWARE\YourOrg\WindowsShellPreferences`
 
-Task: `Monte Rosa - Windows Shell Preferences`
+Task: `Your Org - Windows Shell Preferences`
 
 Explorer may require sign-out or restart before both changes are visible.

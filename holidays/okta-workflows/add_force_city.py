@@ -1,4 +1,4 @@
-"""Let the both-sites helper take force_city=Basel for the Marco Polo test."""
+"""Let the both-sites helper take force_city=Basel for the Test User test."""
 from __future__ import annotations
 
 import copy
@@ -8,7 +8,7 @@ import string
 from pathlib import Path
 
 SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-bothsites.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-bothsites.flow"
 )
 OUT = SRC
 ALPHABET = string.ascii_letters + digits + "-_" if False else string.ascii_letters + string.digits + "-_"
@@ -130,8 +130,8 @@ def main() -> None:
     orderings[nid(12)] = [noop_force_f["uuid"], city_if["uuid"]]
 
     flo["description"] = (
-        "Remaining official dates. force_city=Basel sends Marco Polo down the Basel branch "
-        "(Boston-only dates Free). allow_temp=true. Assign MRT Holiday Calendar on every "
+        "Remaining official dates. force_city=Basel sends Test User down the Basel branch "
+        "(Boston-only dates Free). allow_temp=true. Assign Org Holiday Calendar on every "
         "Raw Request. Trigger stays off. After the test, run the Boston remaining flow "
         "to put Busy back on Oct 12 / Nov 26 / Nov 27."
     )

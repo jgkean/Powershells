@@ -12,8 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ALPHABET = string.ascii_letters + string.digits + "-_"
-SRC = Path(r"C:\Users\Admin-JonKean\Desktop\IntuneDeploy\identifyInactiveOktaUsers-fixed.folder")
-OUT = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows")
+SRC = Path(r"C:\Scripts\IntuneDeploy\identifyInactiveOktaUsers-fixed.folder")
+OUT = Path(r"C:\Scripts\Powershells\holidays\okta-workflows")
 
 
 def nid(n: int = 10) -> str:
@@ -54,14 +54,14 @@ def preview_for(methods: list[dict]) -> list[dict]:
 COMMENTS = [
     (
         "How to test",
-        "Run this helper with upn = marco.polo@monterosatx.com and allow_temp = true.\n"
-        "Do not turn on the Office 365 event flow until Marco Polo looks correct.\n"
+        "Run this helper with upn = user.test@example.com and allow_temp = true.\n"
+        "Do not turn on the Office 365 event flow until Test User looks correct.\n"
         "Add an upn (string) and allow_temp (string) field on the Helper Flow card after import.",
     ),
     (
         "1. GET Entra user",
         "Add API Connector / Raw Request after import. Connection = Microsoft Graph "
-        "(client credentials, Entra app MRT Holiday Calendar).\n\n"
+        "(client credentials, Entra app Org Holiday Calendar).\n\n"
         "GET https://graph.microsoft.com/v1.0/users/{upn}"
         "?$select=id,userPrincipalName,city,onPremisesExtensionAttributes\n\n"
         "Need: city and onPremisesExtensionAttributes.extensionAttribute3.",
@@ -75,7 +75,7 @@ COMMENTS = [
         "3. Eligibility",
         "Continue only if:\n"
         "attr3 in Full Time | Intern | ONSITE Contractor\n"
-        "or (attr3 == TEMP AND allow_temp == true)  // Marco Polo test only\n"
+        "or (attr3 == TEMP AND allow_temp == true)  // Test User test only\n"
         "AND city is Boston or Basel.\n\n"
         "Home site = that city.\n"
         "Home holiday = Busy + home name.\n"
@@ -84,16 +84,16 @@ COMMENTS = [
     ),
     (
         "4. Table + POST events",
-        "Tables: Search Rows on MRT Holidays 2026. Keep date >= today.\n"
+        "Tables: Search Rows on Org Holidays 2026. Keep date >= today.\n"
         "For each remaining row POST /users/{upn}/events\n"
         "isAllDay true, timeZone UTC, end = next day.\n"
-        "transactionId = client_id (MRT-Holiday-yyyy-MM-dd).\n\n"
+        "transactionId = client_id (Org-Holiday-yyyy-MM-dd).\n\n"
         "Example body:\n"
         "{\n"
         '  "subject": "Holiday - New Year\'s Day",\n'
         '  "isAllDay": true,\n'
         '  "showAs": "busy",\n'
-        '  "transactionId": "MRT-Holiday-2026-01-01",\n'
+        '  "transactionId": "Org-Holiday-2026-01-01",\n'
         '  "start": { "dateTime": "2026-01-01T00:00:00.0000000", "timeZone": "UTC" },\n'
         '  "end": { "dateTime": "2026-01-02T00:00:00.0000000", "timeZone": "UTC" }\n'
         "}",
@@ -105,19 +105,19 @@ TRIGGER_COMMENTS = [
         "Replace the first card",
         "After import, change this flow's first card from Scheduled Flow to "
         "Okta: User Assigned to Application.\n"
-        "Application = Office 365. Instance = Monte Rosa Office 365.\n"
+        "Application = Office 365. Instance = Your Org Office 365.\n"
         "Then Call Flow -> Stamp holidays for one user.\n"
         "Map Okta User Alternate ID to upn. allow_temp = false.\n"
-        "Keep this flow OFF until the helper works on Marco Polo.",
+        "Keep this flow OFF until the helper works on Test User.",
     ),
     (
         "Graph connection (not in this import)",
         "Create API Connector OAuth client-credentials:\n"
         "Token URL: https://login.microsoftonline.com/<tenant>/oauth2/v2.0/token\n"
         "Scope: https://graph.microsoft.com/.default\n"
-        "App: MRT Holiday Calendar\n"
+        "App: Org Holiday Calendar\n"
         "Permissions: User.Read.All, MailboxSettings.Read, Calendars.ReadWrite\n\n"
-        "Import CSV rows into MRT Holidays 2026 from holidays\\mrt-holidays-2026.csv",
+        "Import CSV rows into Org Holidays 2026 from holidays\\org-holidays-sample-2026.csv",
     ),
     (
         "Why HTTP cards were omitted",
@@ -216,7 +216,7 @@ def main() -> None:
     helper = wrap_flo(
         helper_id,
         "Stamp holidays for one user",
-        "Helper scaffold. Add Graph Raw Request cards after import. Test marco.polo@monterosatx.com with allow_temp=true.",
+        "Helper scaffold. Add Graph Raw Request cards after import. Test user.test@example.com with allow_temp=true.",
         group_id,
         helper_methods,
         is_callable=True,
@@ -248,8 +248,8 @@ def main() -> None:
             "tables": {
                 table_id: {
                     "id": table_id,
-                    "name": "MRT Holidays 2026",
-                    "description": "Import rows from mrt-holidays-2026.csv after folder import.",
+                    "name": "Org Holidays 2026",
+                    "description": "Import rows from org-holidays-sample-2026.csv after folder import.",
                     "data": {
                         "class": "simple",
                         "group_id": group_id,
@@ -268,7 +268,7 @@ def main() -> None:
                 group_id: {
                     "id": group_id,
                     "data": {
-                        "name": "MRT Holiday Calendar",
+                        "name": "Org Holiday Calendar",
                         "description": "Stamp remaining Boston/Basel holidays when Office 365 is assigned.",
                         "media_uri": "",
                         "path": "",
@@ -281,12 +281,12 @@ def main() -> None:
     }
 
     OUT.mkdir(parents=True, exist_ok=True)
-    folder = OUT / "MRT-Holiday-Calendar-safe.folder"
-    flopack = OUT / "MRT-Holiday-Calendar-safe.flopack"
+    folder = OUT / "Org-Holiday-Calendar-safe.folder"
+    flopack = OUT / "Org-Holiday-Calendar-safe.flopack"
     text = json.dumps(pack, separators=(",", ":"))
     folder.write_text(text, encoding="utf-8")
     flopack.write_text(text, encoding="utf-8")
-    (OUT / "MRT-Holiday-Calendar-safe.pretty.json").write_text(json.dumps(pack, indent=2), encoding="utf-8")
+    (OUT / "Org-Holiday-Calendar-safe.pretty.json").write_text(json.dumps(pack, indent=2), encoding="utf-8")
     print(folder)
     print("bytes", folder.stat().st_size)
     print("helper cards", [m["node"]["data"]["name"] for m in helper_methods])

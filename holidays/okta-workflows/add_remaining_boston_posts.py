@@ -10,11 +10,11 @@ from datetime import date, timedelta
 from pathlib import Path
 
 SRC = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser (2).flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser (2).flow"
 )
-CSV_PATH = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\mrt-holidays-2026.csv")
+CSV_PATH = Path(r"C:\Scripts\Powershells\holidays\org-holidays-sample-2026.csv")
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-remaining.flow"
+    r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-remaining.flow"
 )
 ALPHABET = string.ascii_letters + string.digits + "-_"
 TODAY = date(2026, 9, 15)
@@ -22,7 +22,7 @@ URL_COMPOSE = "i4Upk42VTE"
 URL_OUT = "YmdVa7ua17"
 EXISTING_POST = "zQycWzLFDr"
 EXISTING_BODY = "4JX6V-UI6C"
-EXISTING_IPD = "MRT-Holiday-2026-10-12"
+EXISTING_IPD = "Org-Holiday-2026-10-12"
 
 
 def nid(n: int = 10) -> str:
@@ -148,9 +148,9 @@ def main() -> None:
         "title": "Remaining official Boston holidays",
         "markdown": (
             "Posts every official remaining Boston holiday after 2026-09-15 as Out of Office.\n"
-            "Same dates as MRT Holidays 2026. transactionId = client_id.\n"
+            "Same dates as Org Holidays 2026. transactionId = client_id.\n"
             "Indigenous People's Day already exists; that POST returns the same event.\n"
-            "Test only: mpolo@monterosatx.com allow_temp=true. Trigger stays off."
+            "Test only: user.test@example.com allow_temp=true. Trigger stays off."
         ),
     }
 
@@ -186,8 +186,8 @@ def main() -> None:
     flo["name"] = "Stamp remaining Boston holidays"
     flo["description"] = (
         "Eligibility plus one POST per official remaining Boston holiday after 2026-09-15. "
-        "Test only: upn=mpolo@monterosatx.com allow_temp=true. "
-        "Reassign MRT Holiday Calendar on every Raw Request card. "
+        "Test only: upn=user.test@example.com allow_temp=true. "
+        "Reassign Org Holiday Calendar on every Raw Request card. "
         "Do not turn on the Office 365 assigned trigger."
     )
     flo["data"]["active_version_external_id"] = None

@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Rename Windows devices to MRTX-<user>-<model> after Entra join (Intune platform script).
+    Rename Windows devices to ORGX-<user>-<model> after Entra join (Intune platform script).
 
 .DESCRIPTION
     Runs as SYSTEM. Reads the enrolled user from CloudDomainJoin JoinInfo, derives a
@@ -10,23 +10,25 @@
     Interactive dry-run:  .\deviceRename.ps1 -WhatIf
 
 .NOTES
-    Registry: HKLM:\SOFTWARE\Pliancy\Configurations\DeviceRename
+    Registry: HKLM:\SOFTWARE\YourOrg\Configurations\DeviceRename
       PendingReboot | Done
-    Log: C:\ProgramData\MonteRosa\Logs\DeviceRename.log
+    Log: C:\ProgramData\YourOrg\Logs\DeviceRename.log
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param()
+
+$OrgName = 'YourOrg'
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 ######### Script Settings #########
-$namePrefix = 'MRTX'
+$namePrefix = 'ORGX'
 $maximumModelNameLength = 5
 $includeGenforX1 = $false
-$regLocation = 'HKLM:\SOFTWARE\Pliancy\Configurations'
+$regLocation = "HKLM:\SOFTWARE\$OrgName\Configurations"
 $regValueName = 'DeviceRename'
-$logFolder = 'C:\ProgramData\MonteRosa\Logs'
+$logFolder = "C:\ProgramData\$OrgName\Logs"
 $logFile = Join-Path $logFolder 'DeviceRename.log'
 $maxNetBiosLength = 15
 ###################################

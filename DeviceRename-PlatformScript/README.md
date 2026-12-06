@@ -1,6 +1,6 @@
 # Device Rename (Intune platform script)
 
-Hardened `deviceRename.ps1` for Monte Rosa. Uploaded to the existing Intune platform script **Device Rename** (keeps current group assignments).
+Hardened `deviceRename.ps1` for Your Org. Uploaded to the existing Intune platform script **Device Rename** (keeps current group assignments).
 
 | Field | Value |
 |-------|--------|
@@ -11,7 +11,7 @@ Hardened `deviceRename.ps1` for Monte Rosa. Uploaded to the existing Intune plat
 
 ## Naming rules
 
-Pattern: `MRTX-<user>-<model>` (uppercase), max **15** characters (NetBIOS).
+Pattern: `ORGX-<user>-<model>` (uppercase), max **15** characters (NetBIOS).
 
 | Part | Source | Notes |
 |------|--------|--------|
@@ -21,16 +21,16 @@ Pattern: `MRTX-<user>-<model>` (uppercase), max **15** characters (NetBIOS).
 
 Hyphens between parts are reserved in the length budget (fixes the old off-by-two bug).
 
-If model cannot be determined: `MRTX-<user>` (still ≤15).
+If model cannot be determined: `ORGX-<user>` (still ≤15).
 
 ### Examples
 
 | UserEmail local-part | Model token | Result | Len |
 |----------------------|-------------|--------|-----|
-| `jkean` | `T14S` | `MRTX-JKEAN-T14S` | 15 |
-| `a_jon_kean` | `T14S` | `MRTX-AJONK-T14S` | 15 |
-| `jon.kean` | `X1` | `MRTX-JONKEAN-X1` | 15 |
-| `short` | *(empty)* | `MRTX-SHORT` | 10 |
+| `userone` | `T14S` | `ORGX-JKEAN-T14S` | 15 |
+| `a_jon_kean` | `T14S` | `ORGX-AJONK-T14S` | 15 |
+| `user.one` | `X1` | `ORGX-JONKEAN-X1` | 15 |
+| `short` | *(empty)* | `ORGX-SHORT` | 10 |
 
 Interactive dry-run (no rename / no registry write):
 
@@ -40,7 +40,7 @@ Interactive dry-run (no rename / no registry write):
 
 ## Registry
 
-`HKLM:\SOFTWARE\Pliancy\Configurations` → value `DeviceRename`
+`HKLM:\SOFTWARE\YourOrg\Configurations` → value `DeviceRename`
 
 | Value | Meaning |
 |-------|---------|
@@ -51,22 +51,22 @@ Script does **not** force a reboot (safe during Autopilot/ESP). Intune may show 
 
 ## Logging
 
-`C:\ProgramData\MonteRosa\Logs\DeviceRename.log`
+`C:\ProgramData\YourOrg\Logs\DeviceRename.log`
 
 ## Assignments (unchanged)
 
-Include: `MRTX-SG-Autopilot`, `MRTX-INTUNE-BASEL-USERS`, `MRTX-INTUNE-CAMBRIDGE-USERS`  
-Exclude: `MRTx_LabLoanerMachines`, `MRTx_EnterpriseLoanerMachines`
+Include: `ORGX-SG-Autopilot`, `ORGX-INTUNE-BASEL-USERS`, `ORGX-INTUNE-CAMBRIDGE-USERS`  
+Exclude: `YourOrg_LabLoanerMachines`, `YourOrg_EnterpriseLoanerMachines`
 
 ## Publish / update
 
 ```powershell
-cd C:\Users\Admin-JonKean\Desktop\IntuneDeploy
+cd C:\Scripts\IntuneDeploy
 
 .\Invoke-IntuneManagement.ps1 -Op PlatformScript `
   -ScriptPath '.\DeviceRename-PlatformScript\deviceRename.ps1' `
   -DisplayName 'Device Rename' `
-  -Description 'MRTX-USER-MODEL rename after Entra join. Sanitized NetBIOS name, ProgramData log, PendingReboot/Done registry markers. No forced reboot.' `
+  -Description 'ORGX-USER-MODEL rename after Entra join. Sanitized NetBIOS name, ProgramData log, PendingReboot/Done registry markers. No forced reboot.' `
   -ScriptRunAs system `
   -ScriptId 'ef2e085e-7abd-4b96-b459-dd95f49067b4' `
   -UpdateExisting

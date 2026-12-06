@@ -8,8 +8,8 @@ import string
 import uuid
 from pathlib import Path
 
-SRC = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser.flow")
-OUT = Path(r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows\stampHolidaysForOneUser-fixed.flow")
+SRC = Path(r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser.flow")
+OUT = Path(r"C:\Scripts\Powershells\holidays\okta-workflows\stampHolidaysForOneUser-fixed.flow")
 ALPHABET = string.ascii_letters + string.digits + "-_"
 
 
@@ -86,8 +86,8 @@ def main() -> None:
 
     flo["description"] = (
         "GET user by UPN, GET mailbox, GET city/attr3 by id. "
-        "Test: upn=mpolo@monterosatx.com allow_temp=true. "
-        "Reassign connection MRT Holiday Calendar on all Raw Request cards."
+        "Test: upn=user.test@example.com allow_temp=true. "
+        "Reassign connection Org Holiday Calendar on all Raw Request cards."
     )
     flo["data"]["display"]["preview"].extend(
         [

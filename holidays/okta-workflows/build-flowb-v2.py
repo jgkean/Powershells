@@ -2,7 +2,7 @@
 
 Adds For Each - Ignore Errors -> Stamp one holiday row (471446), maps list=Rows,
 user_id/city from Gets, row fields from the Search Rows item schema.
-Does not recreate the holidays table. Does not touch live MRT Holiday Calendar flows.
+Does not recreate the holidays table. Does not touch live Org Holiday Calendar flows.
 """
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ import json
 from pathlib import Path
 
 CDP = Path(
-    r"C:\Users\Admin-JonKean\.cursor\browser-logs"
+    r"C:\Users\Admin-Example\.cursor\browser-logs"
     r"\cdp-response-Runtime.evaluate-2026-09-16T02-40-41-338Z.json"
 )
 OUT = Path(
-    r"C:\Users\Admin-JonKean\Desktop\Powershell\holidays\okta-workflows"
+    r"C:\Scripts\Powershells\holidays\okta-workflows"
     r"\stampHolidaysForOneUser-tableparent-v2.flow"
 )
 
@@ -258,9 +258,9 @@ def main() -> None:
     flo["uuid"] = NEW_UUID
     flo["name"] = "Stamp table holidays for one user"
     flo["description"] = (
-        "v2 import: eligibility + Search Rows on MRT Holidays 2026 Blast "
+        "v2 import: eligibility + Search Rows on Org Holidays 2026 Blast "
         "(date>=today) + For Each Ignore Errors -> Stamp one holiday row. "
-        "Test mpolo allow_temp=true then jkean false. Leave OFF."
+        "Test user.test@example.com allow_temp=true then admin.test@example.com false. Leave OFF."
     )
     flo.pop("org_id", None)
 

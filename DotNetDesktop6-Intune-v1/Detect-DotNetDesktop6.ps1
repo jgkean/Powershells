@@ -1,3 +1,14 @@
+#Requires -Version 5.1
+<#
+.SYNOPSIS
+    Intune detection script for .NET Windows Desktop Runtime 6.x.
+
+.DESCRIPTION
+    Exits 0 and prints the installed 6.x desktop runtime version when it meets the minimum.
+
+.NOTES
+    Minimum version: 6.0.32.
+#>
 $ErrorActionPreference = 'SilentlyContinue'
 $minimum = [version]'6.0.32'
 $root = Join-Path $env:ProgramFiles 'dotnet\shared\Microsoft.WindowsDesktop.App'

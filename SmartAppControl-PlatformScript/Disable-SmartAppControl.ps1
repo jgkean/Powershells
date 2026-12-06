@@ -28,13 +28,15 @@ param(
     [string]$Mode = 'Disable'
 )
 
+
+$OrgName = 'YourOrg'
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $script:Version = '1.0.0'
 $script:PolicyKey = 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy'
 $script:PolicyName = 'VerifiedAndReputablePolicyState'
-$script:LogPath = 'C:\ProgramData\MonteRosa\Logs\SmartAppControl.log'
+$script:LogPath = "C:\ProgramData\$OrgName\Logs\SmartAppControl.log"
 
 function Write-Log {
     param([string]$Message, [ValidateSet('INFO', 'WARN', 'ERROR')][string]$Level = 'INFO')
